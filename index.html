@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Suppke Landing Page</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<header class="main-header">
+    
+    <a href="index.html" class="logo">Be Natural</a>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#order">Order</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#rev">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+<div class="header-tools">
+    
+    <div class="search-container">
+        <a href="#" class="icon-nav" id="searchIcon"><img src="Search Icons.svg" alt="Search"></a>
+        <form id="searchForm" class="search-form">
+            <input type="text" placeholder="Search products..." id="searchInput">
+            <button type="submit">GO</button>
+        </form>
+    </div>
+    
+    <div class="icon-nav">
+        <a href="#" class="icon-link" id="cartIcon"><img src="Shopping cart Icons.svg" alt="Cart"></a> 
+    </div>
+
+    <button class="order-btn">Order Now</button>
+    
+</div>
+    
+</header>
+    <a name="home"></a>
+    <section class="hero-section">
+        
+        <div class="hero-content">
+            <h1>Power Your Health with Nature's Best Supplement</h1>
+            
+            <p class="tagline">The premium blend for maximum energy and focus. Start your journey to a healthier you today!</p>
+            
+            <div class="cta-group">
+                <button class="cta-primary">Order Now & Get 30% Off</button>
+                <button class="cta-secondary">Learn More</button>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="natural suppliment box.jpg" alt="Suppke Health Supplement Bottle">
+            
+            <div class="floating-badge">
+                <i class="fas fa-star"></i> 5-Star Rated <br> ★★★★★
+            </div>
+        </div>
+        
+    </section>
+
+    <div class="tips">
+        <div class="tip-card">
+            <img src="features_icon01.png" alt="Tip 1">
+            <h5>Tip 1: Stay Hydrated</h5>
+            <p>Drink at least 8 glasses of water daily to keep your body hydrated and support overall health.</p>
+    </div>
+            <div class="tip-card">
+            <img src="features_icon02.png" alt="Tip 2">
+            <h5>Tip 1: Stay Hydrated</h5>
+            <p>Drink at least 8 glasses of water daily to keep your body hydrated and support overall health.</p>
+    </div>
+            <div class="tip-card">
+            <img src="features_icon03.png" alt="Tip 3">
+            <h5>Tip 1: Stay Hydrated</h5>
+            <p>Drink at least 8 glasses of water daily to keep your body hydrated and support overall health.</p>
+    </div>
+            <div class="tip-card">
+            <img src="features_icon04.png" alt="Tip 4">
+            <h5>Tip 1: Stay Hydrated</h5>
+            <p>Drink at least 8 glasses of water daily to keep your body hydrated and support overall health.</p>
+    </div>
+    </div>
+    <div class="why-use">
+    <h1> Why Use Be Natural</h1>
+    <div class="bar">
+    </div>
+    <p> There are many variations of passages of Lorem Ipsum that available, but the majority have fered alteration in some form, by injected humour.</p>
+    </div>
+        <section class="play-video">
+    
+    <div class="play-button">
+        <span class="play-icon">&#9658;</span>
+            <a href="https://www.youtube.com/#" class="video-link" type="video/mp4"></a>
+        </div>
+        <h1>Awesome supplement for your body we have 15 years of experience</h1>
+        <p>There are many variations of passages of Lorem Ipsum that available, but the majority have fered alteration in some form, by injected humour that available.</p>
+        <a href="#services" class="services-btn">More Services</a>
+    </section>
+        <a name="gallery"></a>  
+    <div class="gallery">
+    <h1> Product Gallery</h1>
+    <div class="bar">
+    </div>
+    </div>
+            <section class="product-menu-section">
+    <div class="product-menu-container">
+        <ul class="product-menu-list">
+            <li class="menu-item active" data-category="all">All Items</li>
+            <li class="menu-item" data-category="protein">Protein</li>
+            <li class="menu-item" data-category="lifestyle">Life Style</li>
+            <li class="menu-item" data-category="nutritions">Nutritions</li>
+            <li class="menu-item" data-category="vitamins">Vitamins</li>
+        </ul>
+    </div>
+            </section>
+        
+            <section class="custom-grid-section">
+    
+    <div class="custom-image-grid" id="productGrid">
+        
+        <!-- All Items (Default) -->
+        <div class="grid-item" data-category="all" onclick="scrollToProduct()">
+            <img src="natural suppliment box.jpg" alt="Gallery Image 1">
+            <div class="grid-overlay">
+                <h3>Natural Supplement Box</h3>
+                <p>Premium Quality</p>
+            </div>
+        </div>
+        
+        <div class="grid-item" data-category="all" onclick="scrollToProduct()">
+            <img src="multi vitamins packet.jpg" alt="Gallery Image 2">
+            <div class="grid-overlay">
+                <h3>Multi Vitamins</h3>
+                <p>Complete Nutrition</p>
+            </div>
+        </div>
+        
+        <!-- Protein Category -->
+        <div class="grid-item" data-category="protein" onclick="scrollToProduct()">
+            <img src="whey protien box.jpg" alt="Protein Box">
+            <div class="grid-overlay">
+                <h3>Whey Protein Box</h3>
+                <p>Muscle Building</p>
+            </div>
+        </div>
+        
+        <div class="grid-item" data-category="protein" onclick="scrollToProduct()">
+            <img src="whey protien Packet.jpg" alt="Protein Packet">
+            <div class="grid-overlay">
+                <h3>Protein Packet</h3>
+                <p>Quick Energy</p>
+            </div>
+        </div>
+        
+        <!-- Life Style Category -->
+        <div class="grid-item" data-category="lifestyle" onclick="scrollToProduct()">
+            <img src="natural suppliment box.jpg" alt="Lifestyle Supplement">
+            <div class="grid-overlay">
+                <h3>Lifestyle Supplement</h3>
+                <p>Daily Wellness</p>
+            </div>
+        </div>
+        
+        <div class="grid-item" data-category="lifestyle" onclick="scrollToProduct()">
+            <img src="Nutrition single pack.jpg" alt="Lifestyle Pack">
+            <div class="grid-overlay">
+                <h3>Lifestyle Pack</h3>
+                <p>Healthy Living</p>
+            </div>
+        </div>
+        
+        <!-- Nutritions Category -->
+        <div class="grid-item" data-category="nutritions" onclick="scrollToProduct()">
+            <img src="Nutrition single pack.jpg" alt="Nutrition Pack">
+            <div class="grid-overlay">
+                <h3>Nutrition Pack</h3>
+                <p>Single Serve</p>
+            </div>
+        </div>
+        
+        <div class="grid-item" data-category="nutritions" onclick="scrollToProduct()">
+            <img src="multi vitamins packet (1).jpg" alt="Nutrition Essentials">
+            <div class="grid-overlay">
+                <h3>Nutrition Essentials</h3>
+                <p>Complete Formula</p>
+            </div>
+        </div>
+        
+        <!-- Vitamins Category -->
+        <div class="grid-item" data-category="vitamins" onclick="scrollToProduct()">
+            <img src="vitamin capsule (1).jpg" alt="Vitamin Capsule">
+            <div class="grid-overlay">
+                <h3>Vitamin Capsule</h3>
+                <p>Pure & Natural</p>
+            </div>
+        </div>
+        
+        <div class="grid-item" data-category="vitamins" onclick="scrollToProduct()">
+            <img src="vitamin capsule (2).jpg" alt="Health Capsule">
+            <div class="grid-overlay">
+                <h3>Health Capsule</h3>
+                <p>Wellness Support</p>
+            </div>
+        </div>
+        
+        <div class="grid-item" data-category="vitamins" onclick="scrollToProduct()">
+            <img src="vitamin capsule (3).jpg" alt="Premium Capsule">
+            <div class="grid-overlay">
+                <h3>Premium Capsule</h3>
+                <p>Advanced Formula</p>
+            </div>
+        </div>
+        
+    </div>
+
+</section>
+
+<section class="icon-feature-section">
+    <div class="feature-container">
+        
+        <h2>Awesome supplement for your
+            <br> 
+            body we have
+            <span> 15 years of experience</span>
+        </h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint quasi ut minus labore voluptate natus fuga voluptatum, id architecto velit eum magni nostrum sit mollitia, autem dignissimos, optio officiis? Nesciunt. consectetur adipisicing elit. Sint quasi ut minus labore voluptate natus fuga</p>
+
+        <div class="icon-row">
+            
+            <div class="icon-item">
+                <img src="fact_icon01.png" alt="Trusted Partner Icon" width="52" height="57">
+                <h5>2900 km+</h5>
+                <p class="icon-text">Package Delivered</p>
+            </div>
+            
+            <div class="icon-item">
+                <img src="fact_icon02.png" alt="Fast Delivery Icon" width="45px" height="56px">
+                <h5>169+</h5>
+                <p class="icon-text">Countries Covered</p>
+            </div>
+            
+            <div class="icon-item">
+                <img src="fact_icon03.png" alt="Certified Quality Icon" width="49" height="49">
+                <h5>396 k+</h5>
+                <p class="icon-text">Happy Customer</p>
+            </div>
+            
+            <div class="icon-item">
+                <img src="fact_icon04.png" alt="Local Sourcing Icon" width="52" height="56">
+                <h5>79+</h5>
+                <p class="icon-text">Year Experience</p>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+    <div class="why-use">
+    <h1>Be Natural Ingredients</h1>
+    <div class="bar">
+    </div>
+    <p> There are many variations of passages of Lorem Ipsum that available, but the majority have fered alteration in some form, by injected humour.</p>
+    </div>
+    <section class="faq-section">
+    <div class="faq-container">
+        
+        <div class="faq-image-area">
+            <img src="natural suppliments ingriendts.jpg" alt="FAQ Supporting Image">
+        </div>
+
+        <div class="faq-accordion-area">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>How do I place an order?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Ordering is simple! Browse our product categories, select the items you wish to purchase, and proceed to the checkout page. You can pay securely using credit card or cash on delivery.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>Do you offer delivery services?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Yes, we offer fast and reliable delivery services across the city. Delivery fees and times vary based on your location, which will be calculated at checkout.</p>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>What are your organic standards?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>All our products meet strict organic certification standards. We source directly from local, verified, and sustainable farms to ensure the highest quality.</p>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>Can I cancel or modify my order?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Orders can be cancelled or modified within 2 hours of placement. Please contact our customer support immediately with your order number.</p>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>What is your return policy?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>We accept returns for damaged or spoiled items within 24 hours of delivery. Please provide a photo of the item when requesting a return.</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+    <div class="why-use">
+    <h1>Choose Your Packages</h1>
+    <div class="bar">
+    </div>
+       <p> There are many variations of passages of Lorem Ipsum that available, but the majority have fered alteration in some form, by injected humour.</p>
+    </div>
+
+    <section class="pricing-section">
+    <div class="pricing-container">
+        
+        <div class="pricing-card basic-plan">
+            <div class="card-header">
+                <img src="pricing_icon01.png" alt="Basic Plan Icon">
+                <h3>Basic Limited</h3>
+                <span>MONTHLY</span>
+            </div>
+            <p class="plan-tagline">Subscribe Best Plans</p>
+            <div class="plan-price">
+                <span class="users">1 Person User</span> - <span class="price">$59</span>
+            </div>
+            <ul class="plan-features">
+                <li>1 Person User vidmate</li>
+                <li>40 MG Per Capsule</li>
+                <li>50 Capsules Per Bottle</li>
+                <li>20% Future Purchases</li>
+            </ul>
+            <button class="buy-now-btn">Buy Now <i class="fas fa-shopping-cart"></i></button>
+        </div>
+
+        <div class="pricing-card family-plan">
+            <div class="card-header">
+                <img src="pricing_icon02.png" alt="Family Plan Icon">
+                <h3>Family Limited</h3>
+                <span>MONTHLY</span>
+            </div>
+            <p class="plan-tagline">Subscribe Best Plans</p>
+            <div class="plan-price">
+                <span class="users">5 Person User</span> - <span class="price">$119</span>
+            </div>
+            <ul class="plan-features">
+                <li>1 Person User vidmate</li>
+                <li>40 MG Per Capsule</li>
+                <li>50 Capsules Per Bottle</li>
+                <li>20% Future Purchases</li>
+            </ul>
+            <button class="buy-now-btn">Buy Now <i class="fas fa-shopping-cart"></i></button>
+        </div>
+
+        <div class="pricing-card professional-plan">
+            <div class="card-header">
+                <img src="pricing_icon03.png" alt="Professional Plan Icon">
+                <h3>Professional Limited</h3>
+                <span>MONTHLY</span>
+            </div>
+            <p class="plan-tagline">Subscribe Best Plans</p>
+            <div class="plan-price">
+                <span class="users">7 Person User</span> - <span class="price">$219</span>
+            </div>
+            <ul class="plan-features">
+                <li>1 Person User vidmate</li>
+                <li>40 MG Per Capsule</li>
+                <li>50 Capsules Per Bottle</li>
+                <li>20% Future Purchases</li>
+            </ul>
+            <button class="buy-now-btn">Buy Now <i class="fas fa-shopping-cart"></i></button>
+        </div>
+
+    </div>
+</section>
+
+    <section class="cta-banner-section">
+    <div class="banner-content">
+        <span class="banner-pill">🌿 Nature's Power</span> 
+        
+        <h2 class="banner-heading">Ready to Start Your Health Journey?</h2>
+        
+        <p class="banner-subtext">Discover the finest organic supplements and essential vitamins for a vibrant life.</p>
+        
+        <a href="#" class="cta-button">Shop Now & Get 10% Off On All Items</a>
+    </div>
+</section>
+
+
+    <div class="why-use">
+    <h1>perched vidmate Be Natural</h1>
+    <div class="bar">
+    </div>
+       <p> There are many variations of passages of Lorem Ipsum that available, but the majority have fered alteration in some form, by injected humour.</p>
+    </div>
+
+    <section class="product-details-page">
+        <a name="order"></a>
+    <div class="product-container">
+        
+        <div class="product-gallery">
+            
+            <div class="main-image-area">
+                <img src="vitamin capsule (1).jpg" alt="Vidmate Capsule Main Image">
+            </div>
+
+            <div class="thumbnail-grid">
+                <div class="thumbnail-item"><img src="vitamin capsule (2).jpg" alt="Thumbnail 1"></div>
+                <div class="thumbnail-item"><img src="vitamin capsule (3).jpg" alt="Thumbnail 2"></div>
+                <div class="thumbnail-item"><img src="vitamin capsule.jpg" alt="Thumbnail 3"></div>
+                <div class="thumbnail-item"><img src="vitamin capsule (1).jpg" alt="Thumbnail 4"></div>
+            </div>
+        </div>
+
+        <div class="product-info-panel">
+            
+            <h1 class="product-title">Vidmate Capsule</h1>
+            <div class="product-price">€120.00</div>
+            <div class="product-rating">
+                <span class="stars">★★★★★</span> <span class="review-count">(2 Customer Review)</span>
+            </div>
+
+            <p class="product-description">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which even slightly believable.</p>
+
+            <div class="action-area">
+                <div class="quantity-selector">
+                    <button class="qty-btn minus-btn">-</button>
+                    <input type="text" value="1" class="qty-input">
+                    <button class="qty-btn plus-btn">+</button>
+                </div>
+                <button class="add-to-cart-btn">ADD TO CART</button>
+            </div>
+
+            <div class="product-info-table">
+                <h3>Product Info</h3>
+                <p><span>SID :</span> WK4895R</p>
+                <p><span>CATEGORY :</span> VIDMEATE CAP</p>
+                <p><span>VIDMEATE MD :</span> 500MG</p>
+            </div>
+
+            <div class="product-tabs">
+                <div class="tab-headers">
+                    <button class="tab-btn active">Description</button>
+                    <button class="tab-btn">Additional Information</button>
+                    <button class="tab-btn">Reviews (1)</button>
+                </div>
+                
+                <div class="tab-content">
+                    <p class="review-heading">1 Review for Jacket</p>
+                    <div class="single-review">
+                        <div class="review-author-img">
+                            <img src="vitamin capsule (1).jpg" alt="Reviewer Photo">
+                        </div>
+                        <div class="review-details">
+                            <div class="rating-date">
+                                <span class="stars">★★★☆☆</span>
+                                <span class="author-name">Michael Elliott</span> – <span class="review-date">September 3, 2019</span>
+                            </div>
+                            <p class="review-text">There are many variations of paasge of Lorem Ipsum that availablit but the majority have fared</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <div class="why-use">
+    <a name="blog"></a>
+    <h1>Blog & Tips Be Natural</h1>
+    <div class="bar">
+    </div>
+       <p> There are many variations of passages of Lorem Ipsum that available, but the majority have fered alteration in some form, by injected humour.</p>
+    </div>
+
+    <section class="blog-cards-section">
+    <div class="blog-container">
+        
+        <div class="blog-card">
+            <div class="card-image-area">
+                <img src="report.jpg" alt="Blog Post Image 1">
+            </div>
+            
+            <div class="card-content-area">
+                <span class="blog-date">19. AUGUST, 2019</span>
+                <h3 class="blog-title">Dietary Supplement Report Market Expected</h3>
+                <p class="blog-description">Orem ipsum is simply dummy text the printing and types industry. Orem ipsum is simpl text the printing and types industry.</p>
+                
+                <div class="card-footer">
+                    <a href="#" class="read-more-link">Read More</a>
+                    <button class="read-more-btn">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="card-image-area">
+                <img src="a young man in t shirt and pent.jpg" alt="Blog Post Image 2">
+            </div>
+            
+            <div class="card-content-area">
+                <span class="blog-date">19. AUGUST, 2019</span>
+                <h3 class="blog-title">Supplementing Your Diet Towards Life</h3>
+                <p class="blog-description">Orem ipsum is simply dummy text the printing and types industry. Orem ipsum is simpl text the printing and types industry.</p>
+                
+                <div class="card-footer">
+                    <a href="#" class="read-more-link">Read More</a>
+                    <button class="read-more-btn">+</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="blog-card">
+            <div class="card-image-area">
+                <img src="vitamin capsule (1).jpg" alt="Blog Post Image 3">
+            </div>
+            
+            <div class="card-content-area">
+                <span class="blog-date">19. AUGUST, 2019</span>
+                <h3 class="blog-title">Homeopathic consultation Acupunc Expected</h3>
+                <p class="blog-description">Orem ipsum is simply dummy text the printing and types industry. Orem ipsum is simpl text the printing and types industry.</p>
+                
+                <div class="card-footer">
+                    <a href="#" class="read-more-link">Read More</a>
+                    <button class="read-more-btn">+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<a name="rev"></a>
+<section class="testimonial-section">
+    <h1> What Our Customers Says</h1>
+    <p id="rew">Read inspiring stories from our satisfied clients. </p>
+<div class="testimonical-container">
+			<div class="card">
+				<div class="face face1">
+					<div class="content">
+                        <img src="doctor pic (2).jpg" alt="User Picture" class="user-pic">
+						<h2>Qasim</h2>
+						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellendus unde soluta assumenda, dolore reprehenderit sed similique repudiandae accusamus modi voluptates error natus aperiam corrupti. Assumenda eaque quidem, necessitatibus nulla explicabo.</p>
+					</div>
+				</div>
+				<div class="face face2">
+					<h2>★★★★☆</h2>
+				</div>
+			</div>
+			<div class="card">
+				<div class="face face1">
+					<div class="content">
+                        <img src="doctor pic (1).jpg" alt="User Picture" class="user-pic">
+						<h2>Aleeza</h2>
+						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellendus unde soluta assumenda, dolore reprehenderit sed similique repudiandae accusamus modi voluptates error natus aperiam corrupti. Assumenda eaque quidem, necessitatibus nulla explicabo.</p>
+					</div>
+				</div>
+				<div class="face face2">
+					<h2 style="font-weight: bold">★★★★★</h2>
+				</div>
+			</div>
+			<div class="card">
+				<div class="face face1">
+					<div class="content">
+                        <img src="doctor pic (3).jpg" alt="User Picture" class="user-pic">
+						<h2>Usama</h2>
+						<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellendus unde soluta assumenda, dolore reprehenderit sed similique repudiandae accusamus modi voluptates error natus aperiam corrupti. Assumenda eaque quidem, necessitatibus nulla explicabo.</p>
+					</div>
+				</div>
+				<div class="face face2">
+					<h2>★★★☆☆</h2>
+				</div>
+			</div>
+		</div>
+    </section>
+
+    <section class="brand-logos-section">
+    
+    <div class="brands-container">
+        
+        <div class="brand-logo-item">
+            <img src="brnad_logo01.png" alt="Brand Logo 1">
+        </div>
+
+        <div class="brand-logo-item">
+            <img src="brnad_logo02.png" alt="Brand Logo 2">
+        </div>
+        
+        <div class="brand-logo-item">
+            <img src="brnad_logo03.png" alt="Brand Logo 3">
+        </div>
+        
+        <div class="brand-logo-item">
+            <img src="brnad_logo04.png" alt="Brand Logo 4">
+        </div>
+
+        <div class="brand-logo-item">
+            <img src="brnad_logo05.png" alt="Brand Logo 5">
+        </div>
+
+    </div>
+</section>
+
+
+<section class="newsletter-section-wrapper">
+    <div class="newsletter-signup-box">
+        
+        <div class="newsletter-text">
+            <h2>Newsletter Signup</h2>
+            <p>Subscribe to our newsletter and stay updated on the latest health tips and exclusive offers!</p>
+        </div>
+        
+        <div class="newsletter-form-container">
+            <form class="newsletter-form" action="#" method="post">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+        
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column info-column">
+            <div class="logo-text">Be Natural</div>
+            <p>Orem ipsum is simply dumm text the printing and types indstr sum has been the industry</p>
+            <div class="social-links">
+                <a href="#" class="social-icon"><img src="facebook.svg"></a>
+                <a href="#" class="social-icon"><img src="twitter-alt-circle.svg"></a>
+                <a href="#" class="social-icon"><img src="pinterest.svg"></a>
+                <a href="#" class="social-icon"><img src="linkedin-circle.svg"></a>
+            </div>
+        </div>
+
+        <div class="footer-column recent-posts-column">
+            <h4>Recent Posts</h4>
+            
+            <div class="post-item">
+                <div class="post-thumb"><img src="daak.jpg"></div>
+                <div class="post-details">
+                    <p class="post-date">19 Jun, 2018</p>
+                    <p class="post-title">which the syste built and actually</p>
+                </div>
+            </div>
+
+            <div class="post-item">
+                <div class="post-thumb"><img src="natural suppliment box.jpg"></div>
+                <div class="post-details">
+                    <p class="post-date">19 Jun, 2018</p>
+                    <p class="post-title">which the syste built and actually</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-column links-column">
+            <h4>Useful Links</h4>
+            <ul>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Delivery Information</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Refund Policy</a></li>
+            </ul>
+        </div>
+      <a name="contact"></a>
+        <div class="footer-column form-column">
+            <h4>Send Your Message</h4>
+            <form>
+                <input type="email" placeholder="Your E-mail" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit" class="submit-btn">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+
+   <!--<div class="footr">Copyright© <span> Be Natural </span>| All Rights Reserved</div>--> 
+</footer>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button id="closeCartBtn" class="close-btn">X</button>
+    </div>
+    <div class="cart-items">
+        <p class="empty-cart-message">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <p>Total: <span id="cartTotal">$0.00</span></p>
+        </div>
+        <button id="checkoutBtn" class="checkout-btn" disabled>CHECKOUT</button>
+    </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<button id="scrollToTopBtn" title="Go to top">↑</button>
+<script src="script.js"></script>   
+<script>
+const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+const scrollThreshold = 300;
+
+window.onscroll = function() {
+    scrollFunction();
+};
+
+function scrollFunction() {
+
+    if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+
+        scrollToTopBtn.classList.add("show");
+    } else {
+
+        scrollToTopBtn.classList.remove("show");
+    }
+}
+
+scrollToTopBtn.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth" 
+    });
+});
+</script>
+    </body>
+</html>
+
+

@@ -1,0 +1,2822 @@
+     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: poppins, sans-serif;
+}
+:root {
+    /* Colors */
+    --primary-color: #28a745; /* Dark Green */
+    --accent-color: #ffc107;  /* Yellow/Gold for CTA */
+    --text-color: #333333;
+    --background-light: #ffffff;
+
+    /* Spacing */
+    --spacing-large: 60px;
+    --border-radius: 8px;
+    
+    /* Typography */
+    --header-height: 100px;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Global Styles --- */
+body {
+    margin: 0;
+    color: var(--text-color);
+    height: 100vh;
+    background-color: var(--background-light);
+}
+
+.main-header {
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: var(--header-height); 
+    height: 100px;
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    background: rgba(31, 143, 50, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(12, 172, 73, 0.2);
+}
+
+/* --- 2. Logo Styling --- */
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    /* Logo ko shrink hone se rok diya */
+    flex-shrink: 0; 
+}
+
+/* --- 3. Main Navigation --- */
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    /* Links ke beech mein fixed gap diya */
+    gap: 30px; 
+}
+
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600; /* Thora kam weight */
+    transition: color 0.3s ease;
+    font-size: 17px;
+}
+
+/* style.css mein yeh code add karein */
+
+.main-header.scrolled {
+    height: 80px; /* Header ki height kam karein */
+    background: rgba(31, 143, 50, 0.95); /* Thoda zyada solid background */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Shadow add karein */
+    transition: all 0.3s ease; /* Smooth transition */
+}
+
+/* Jab header shrink ho, tab nav links ko bhi thoda chhota kar sakte hain */
+.main-header.scrolled .main-nav a {
+    font-size: 16px;
+}
+
+/* Sahi Hover: sirf `a` tag par hover lagana chahiye */
+.main-nav a:hover {
+    color: var(--accent-color);
+}
+
+/* --- 4. Header Tools (Icons + Button) --- */
+.header-tools {
+    display: flex;
+    align-items: center;
+    /* Tools aur Nav ke beech mein jagah bana raha hai */
+    margin-left: -80px; 
+    gap: 20px;
+    position: sticky;
+}
+
+.icon-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-nav .icon-link {
+    font-size: 1.2rem; /* Icon size set kiya */
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.icon-nav img {
+    width: 20px; /* Image icons ka size */
+    height: 20px;
+    filter: invert(100%); /* White color filter (agar icons black hon) */
+}
+
+.icon-nav .icon-link:hover {
+    transform: scale(1.1);
+}
+
+
+/* --- 5. Order Button --- */
+.order-btn {
+    padding: 10px 20px;
+    background:  #376e21;
+    color: #ffffff;
+    border: none;
+    height: 42px;
+    border-radius: 30px;
+    font-weight: bolder;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0; /* Button ko shrink hone se roka */
+}
+
+.order-btn:hover {
+    background-color: #ffffff;
+    color:  #376e21;
+    border: 2px solid  #376e21;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* --- Header Search Bar Styling --- */
+
+.search-container {
+    position: relative; /* Isko relative rakhein taaki search form iske andar position ho sake */
+    display: inline-block; /* Taaki icon aur container ek line mein rahein */
+}
+
+/* 2. Search Form ki Default Styling (Chhupa hua) */
+
+.search-form {
+    /* CRITICAL: Hamesha chhipa rahega jab tak active class na lage */
+    display: none; 
+    
+    position: absolute; 
+    /* POSITION FIX: Search Icon ke bilkul neeche, right-aligned */
+    top: 100%;       /* Icon ki height ke neeche drop down hoga */
+    right: 0;        /* Icon ke right edge se align hoga */
+    
+    width: 270px;    /* Search bar ki chauraai apni marzi se adjust karein */
+    background-color: var(--background-light, #ffffff); 
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+    z-index: 990; 
+    border-radius: 4px;
+    
+    /* Input aur button ka layout */
+    gap: 5px; 
+}
+
+/* 3. Search Form ki Active Styling (Khula hua) */
+
+.search-container.active .search-form {
+    display: flex; /* Zaroori: Khulne par yeh dikhega */
+}
+
+/* 4. Input Field aur Button ka Style */
+
+.search-form input[type="text"] {
+    padding: 8px 10px;
+    flex-grow: 1; /* Input field poori jagah lega */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-form button {
+    padding: 8px 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.search-form button:hover {
+    background-color: #1e7e34; /* Darker green on hover */
+}
+
+
+
+.tips {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 20px;
+    padding: 40px 5%;
+    background: url(features_bg.jpg);
+    width: 100%;
+    height: 520px;
+    box-shadow: 2px #333333;
+    margin-bottom: 100px;
+    margin-top: 50px;
+}   
+
+
+.tips .tip-card {
+    background-color: #ffffff;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 270px;
+    text-align: center;
+    height: 350px;
+    margin-bottom: auto;
+    margin-top: 45px;
+}   
+
+.tip-card img {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 10px;
+    margin-top: 50px;
+}
+.tip-card h5 {
+    font-size: 1.10rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.tip-card p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: rgba(128, 128, 128,1);
+}
+
+.why-use h1{
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.why-use p{
+    text-align: center;
+    margin-bottom: 40px;
+    color: rgba(128, 128, 128,1);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    width: 45%;
+    margin-left: 370px;
+}
+
+/* --- 1. Parent Element (Bar) Fix --- */
+.why-use .bar {
+    width: 180px;
+    height: 2px;
+    background-color: rgba(0, 0, 0, 0.356);
+    margin: 0 auto;
+    margin-bottom: 20px;
+    
+    /* FIX 1: position: relative zaruri hai ::before ke liye */
+    position: relative; 
+    
+    /* FIX 2: Overflow hidden se circle bar ke bahar nahi niklega */
+    overflow: hidden; 
+}
+
+/* --- 2. Animated Child Element (Circle) Fix --- */
+.why-use .bar::before {
+    content: '';
+    position: absolute;
+    /* top: -3px; circle ko center mein laane ke liye */
+    top: calc(50% - 4px); /* Bar ki height 2px hai, circle ki height 8px. */
+                          /* (2/2) - (8/2) = 1 - 4 = -3px. Ya phir calc use karein. */
+    left: 0;
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    
+    /* FIX 3: Sabhi animation properties ko ek line mein combine kiya (Clean Code) */
+    animation: MOVE-BG 4s linear infinite;
+
+    /* Vendor Prefixes ko chhorna behtar hai, kyunki modern browsers ab direct support karte hain */
+}
+
+/* --- 3. Keyframes Definition Fix --- */
+/* FIX 4: Yahan @keyframes lagana zaroori tha */
+@keyframes MOVE-BG {
+    0% {
+        left: 0;
+        background-color: rgba(0, 0, 0, 0.705); /* Green */
+    }
+    50% {
+        /* left: calc(100% - 8px); Bar ki poori width minus circle ki width */
+        left: calc(100% - 8px); 
+        background-color: rgba(0, 0, 0, 0.705); /* Yellow */
+    }
+    100% {
+        left: 0;
+        background-color: rgba(49, 95, 35, 0.986); /* Green */
+    }
+}
+
+.play-video {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 5%;
+    background: url(s_services_img.png);
+    width: 100%;
+    height: 520px;
+    box-shadow: 2px #333333;
+    margin-bottom: 100px;
+    margin-top: 50px;
+}
+.play-video h1{
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    width: 60%;
+}
+
+.play-video p{
+    text-align: center;
+    margin-bottom: 40px;
+    color: rgba(128, 128, 128,1);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    width: 50%;
+    margin-left: 100px;
+}
+
+
+.play-video {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Horizontal centering */
+    padding: 40px 5%;
+    background: url(daak.jpg) no-repeat center center/cover;
+    height: 520px;
+    box-shadow: 2px #333333;
+    margin-bottom: 100px;
+    margin-top: 50px;
+    position: relative;
+}
+
+.play-button {
+    width: 90px;
+    height: 90px;
+    background-color: var(--primary-color); /* Yellow color */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 0 10px rgba(103, 197, 41, 0.3), /* Outer glow effect */
+                0 4px 15px rgba(0, 0, 0, 0.2); /* Shadow effect */
+    transition: all 0.3s ease;
+    margin-bottom: 25px;
+    /* Play button ko z-index diya taaki yeh background image/overlay ke upar rahe */
+    z-index: 20; 
+}
+
+.play-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0.4),
+                0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.play-icon {
+    color: #ffffff; /* Dark Green */
+    font-size: 1.5rem; /* Icon size */
+    /* Play symbol ko center mein adjust karne ke liye */
+    line-height: 1; 
+    padding-left: 5px; /* Triangle ko center karne ke liye */
+}
+
+
+/* Text Styling (Modified) */
+.play-video h1{
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: 2rem;
+    width: 60%;
+    z-index: 10;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.play-video p{
+    text-align: center;
+    margin-bottom: 0; 
+    color: rgba(255, 255, 255, 0.9); /* Text white/light grey kiya */
+    font-size: 1rem;
+    line-height: 1.6;
+    width: 65%;
+    z-index: 10;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Optional: Ek dark overlay jo background image par aayega, taaki text zyada visible ho */
+.play-video::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35); /* Black transparent overlay */
+    z-index: 1;
+}
+
+.services-btn {
+    padding: 12px 25px;
+    background: var(--primary-color);
+    color: #ffffff;
+    border: 2px solid var(--primary-color);
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 30px;
+    z-index: 10;
+    text-decoration: none;
+}
+
+.services-btn:hover {
+    background-color: white;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.gallery h1{
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 2.4rem;
+}
+
+.gallery .bar {
+    width: 180px;
+    height: 2px;
+    background-color: rgba(0, 0, 0, 0.356);
+    margin: 0 auto;
+    margin-bottom: 20px;
+    
+    /* FIX 1: position: relative zaruri hai ::before ke liye */
+    position: relative; 
+    
+    /* FIX 2: Overflow hidden se circle bar ke bahar nahi niklega */
+    overflow: hidden; 
+}
+
+/* --- 2. Animated Child Element (Circle) Fix --- */
+.gallery .bar::before {
+    content: '';
+    position: absolute;
+    /* top: -3px; circle ko center mein laane ke liye */
+    top: calc(50% - 4px); /* Bar ki height 2px hai, circle ki height 8px. */
+                          /* (2/2) - (8/2) = 1 - 4 = -3px. Ya phir calc use karein. */
+    left: 0;
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    
+    /* FIX 3: Sabhi animation properties ko ek line mein combine kiya (Clean Code) */
+    animation: MOVE-BG 4s linear infinite;
+
+    /* Vendor Prefixes ko chhorna behtar hai, kyunki modern browsers ab direct support karte hain */
+}
+
+/* --- 3. Keyframes Definition Fix --- */
+/* FIX 4: Yahan @keyframes lagana zaroori tha */
+@keyframes MOVE-BG {
+    0% {
+        left: 0;
+        background-color: rgba(0, 0, 0, 0.705); /* Green */
+    }
+    50% {
+        /* left: calc(100% - 8px); Bar ki poori width minus circle ki width */
+        left: calc(100% - 8px); 
+        background-color: rgba(0, 0, 0, 0.705); /* Yellow */
+    }
+    100% {
+        left: 0;
+        background-color: rgba(49, 95, 35, 0.986); /* Green */
+    }
+}
+
+/* --- 7. PRODUCT MENU SECTION --- */
+
+.product-menu-section {
+    padding: var(--spacing-large) 5%; /* Top/Bottom padding 60px */
+    text-align: center;
+    background-color: #ffffff; /* Light grey background */
+}
+
+.product-menu-section h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+}
+
+.product-menu-container {
+    /* Menu items ko center mein rakhne ke liye */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Max width set ki taaki menu bahut zyada na phail jaye */
+    max-width: 900px; 
+    margin: 0 auto; /* Center the container itself */
+    background-color: var(--background-light);
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    padding: 20px 30px;
+}
+
+.product-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    
+    /* Items ko side-by-side aur spaced-out rakhne ke liye */
+    display: flex;
+    flex-wrap: wrap; /* Agar screen choti ho to wrap ho jaye */
+    gap: 10px; /* Items ke beech mein gap */
+    justify-content: space-between; /* Items ko equally space dega */
+    width: 80%; /* Puri container width use karega */
+}
+
+.menu-item {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.menu-item:hover {
+    color: var(--primary-color);
+    transform: translateY(-2px); /* Slight lift on hover */
+    background-color: #eee;
+}
+
+/* Optional: Active item ko highlight karne ke liye */
+.menu-item.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+/* --- 8. MASONRY/CUSTOM HEIGHT GRID SECTION --- */
+
+.custom-grid-section {
+    padding: 80px 5%;
+    background-color: var(--background-light);
+    text-align: center;
+}
+
+.custom-grid-section h2 {
+    font-size: 2rem;
+    color: var(--text-color);
+    margin-bottom: 40px;
+}
+
+.custom-image-grid {
+    display: grid;
+    /* 3 equal columns (Har column ki width same hogi) */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; /* Boxes ke beech mein space */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-item {
+    width: 100%; /* Column jitni width */
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    background-color: #eee;
+    display: flex; /* Image ko center mein rakhne ke liye */
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 2. Image Zoom Setup */
+.grid-item img {
+    width: 100%;
+    height: 100%; 
+    object-fit: cover; 
+    transform: scale(1.0); 
+    transition: transform 0.4s ease, filter 0.4s ease; 
+}
+
+/* 3. Upper-Left Border (::before) */
+.grid-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0; /* Shuru mein width 0 */
+    height: 0; /* Shuru mein height 0 */
+    border-top: 3px solid var(--primary-color); 
+    border-left: 3px solid var(--primary-color);
+    transition: width 0.4s ease, height 0.4s ease 0.1s; /* Height thoda late start hogi */
+    z-index: 1;
+}
+
+/* 4. Bottom-Right Border (::after) */
+.grid-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0; /* Shuru mein width 0 */
+    height: 0; /* Shuru mein height 0 */
+    border-bottom: 3px solid var(--primary-color);
+    border-right: 3px solid var(--primary-color);
+    transition: width 0.4s ease 0.1s, height 0.4s ease; /* Width thoda late start hogi */
+    z-index: 1;
+}
+
+
+/* --- HOVER EFFECT --- */
+
+.grid-item:hover img {
+    /* Image halki si zoom hogi */
+    transform: scale(1.05); 
+    filter: brightness(0.9); 
+}
+
+.grid-item:hover::before {
+    /* Upper-Left Corner Border Reveal */
+    width: 40%; /* Top border ki lambai */
+    height: 40%; /* Left border ki lambai */
+}
+
+.grid-item:hover::after {
+    /* Bottom-Right Corner Border Reveal */
+    width: 40%; /* Bottom border ki lambai */
+    height: 40%; /* Right border ki lambai */
+}
+
+/* --- CUSTOM HEIGHTS for 9 BOXES --- */
+/* Yahan har box ko alag-alag height di gayi hai */
+.grid-item:nth-child(1) {
+    height: 400px; 
+}
+
+.grid-item:nth-child(2) {
+    height: 400px; 
+    margin-bottom: 0;
+}
+
+.grid-item:nth-child(3) {
+    height: 400px;
+}
+
+.grid-item:nth-child(4) {
+    height: 400px; 
+}
+
+.grid-item:nth-child(5) {
+    height: 400px; 
+    margin-bottom: 20px;
+}
+
+.grid-item:nth-child(6) {
+    height: 400px; 
+}
+
+.grid-item:nth-child(7) {
+    height: 400px; 
+}
+
+.grid-item:nth-child(8) {
+    height: 400px; 
+}
+
+.grid-item:nth-child(9) {
+    height: 400px; 
+}
+
+/* --- GRID OVERLAY STYLING --- */
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.grid-item {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.grid-item:hover .grid-overlay {
+    opacity: 1;
+}
+
+.grid-overlay h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.grid-overlay p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+/* --- PRODUCT FILTERING STYLES --- */
+.grid-item {
+    transition: all 0.3s ease;
+}
+
+.grid-item.hidden {
+    display: none;
+}
+
+.grid-item.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- MENU ACTIVE STATE --- */
+.menu-item.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 5px;
+    padding: 8px 15px;
+    transition: all 0.3s ease;
+}
+
+.menu-item {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.menu-item:hover:not(.active) {
+    background-color: rgba(40, 167, 69, 0.1);
+    color: var(--primary-color);
+}
+
+/* --- 10. ICON FEATURE SECTION (WITH BACKGROUND IMAGE) --- */
+
+.icon-feature-section {
+    margin-top: 80px; 
+    padding: 80px 5%; /* Thoda zyada padding diya */
+    text-align: center;
+    margin-bottom: 90px;
+    background: url('dark\ back\ ground\ pics\ for\ website\ container\ where\ we\ play\ video.jpg') no-repeat center center/cover;
+    position: relative; /* Overlay aur content ko position karne ke liye */
+    color: white; /* Default text color white kiya */
+    z-index: 1;
+    height: 625px;
+}
+
+/* 1. Dark Overlay (Zaroori for Text Visibility) */
+.icon-feature-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65); /* 65% Black Overlay */
+    z-index: 2; /* Content se neeche, background image se upar */
+}
+
+.feature-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative; /* Overlay ke upar aayega */
+    z-index: 3;
+}
+
+.feature-container h2 {
+    font-size: 2.2rem;
+    /* Color ko white hi rehne diya, ya fir accent color use kar sakte hain */
+    color: white; 
+    margin-top: 40px;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.feature-container span {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.feature-container p {
+    font-size: 0.9rem;
+    color: rgba(230, 230, 230, 0.9);
+    margin-top: 20px;
+    margin-bottom: 40px;
+    /* 👇 FIX: Centering and Width 👇 */
+    width: 68%; /* Jitna chhota aap chahte hain */
+    margin-left: auto; /* Left margin automatically set ho jayega */
+    margin-right: auto; /* Right margin automatically set ho jayega */
+}
+
+/* --- Icon Row (Flexbox Setup) --- */
+/* --- Icon Row (Flexbox Setup) --- */
+.icon-row {
+    display: flex;
+    justify-content: space-between; 
+    align-items: flex-start;
+    gap: 40px; 
+    flex-wrap: wrap;
+    
+    /* 👇 OPTIONAL ADJUSTMENT 👇 */
+    /* Is row ko paragraph jitna hi center mein laane ke liye */
+    max-width: 1000px; /* Ya koi bhi value jo aapko theek lage */
+    margin: 20px auto 0 auto;
+    padding: 0; /* Padding hata diya agar zarurat na ho */
+    /* 👆 OPTIONAL ADJUSTMENT 👆 */
+}
+
+.icon-item {
+    flex: 1 1 220px; 
+    text-align: center;
+    padding: 15px 0; /* Padding adjust kiya */
+}
+
+/* Icons/Images ke liye naya style */
+.icon-item img { 
+
+    /* Filter invert(100%) agar icons black hain aur white dikhane hain */
+    /* filter: invert(100%); */ 
+    transition: transform 0.3s ease;
+}
+
+.icon-item:hover img {
+    transform: translateY(-8px) scale(1.1); /* Hover effect thoda zyada kiya */
+}
+
+.icon-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white; /* White text for better visibility */
+    margin-top: 5px;
+}
+
+.icon-item h5 {
+    font-size: 30px;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.icon-item p {
+    font-size: 20px;
+    color: rgba(230, 230, 230, 0.9);
+    margin-top: 8px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* --- 11. FAQ AND IMAGE SECTION --- */
+
+.faq-section {
+    padding: 80px 5%;
+    background-color: var(--background-light);
+    margin-bottom: 90px;
+}
+
+.faq-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px; /* Image aur questions ke beech ka gap */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- 1. Image Area (Left Side) --- */
+.faq-image-area {
+    /* Image area ko fixed size diya */
+    flex-shrink: 0; 
+    width: 619px; 
+    height: 529px;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.faq-image-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- 2. Accordion Area (Right Side) --- */
+.faq-accordion-area {
+    flex-grow: 1;
+    min-width: 400px; /* Minimum width diya */
+}
+
+.faq-accordion-area h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+/* Accordion Item Styling */
+.accordion-item {
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+    background-color: white;
+    transition: box-shadow 0.3s ease;
+}
+
+/* Hover Effect (Question/Header Par) */
+.accordion-item:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color); /* Hover par border colour change */
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    background-color: #f9f9f9;
+}
+
+.accordion-header h3 {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.accordion-header .icon {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+/* Answer Content Styling */
+.accordion-content {
+    /* Initially content hidden */
+    max-height: 0; 
+    padding: 0 20px;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.accordion-content p {
+    font-size: 0.95rem;
+    color: #555;
+    padding-bottom: 15px;
+    margin: 0;
+}
+
+/* Active State (When clicked) */
+.accordion-item.active .accordion-content {
+    max-height: 500px; /* Content ki max possible height */
+    padding: 15px 20px;
+}
+
+.accordion-item.active .accordion-header .icon {
+    transform: rotate(45deg); /* Plus (+) sign ko cross (x) bana dega */
+}
+
+/* --- 12. PRICING SECTION --- */
+
+.pricing-section {
+    padding: 80px 5%;
+    background-color: #f8f9fa; /* Light background */
+    text-align: center;
+}
+
+.pricing-container {
+    display: flex;
+    justify-content: center; /* Center the cards if less than 3 */
+    gap: 30px; /* Cards ke beech ka space */
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap; /* Cards ko wrap karein responsive hone ke liye */
+}
+
+/* --- Individual Pricing Card Styling --- */
+.pricing-card {
+    flex: 1 1 300px; /* Base width 300px, but flexible */
+    max-width: 380px; /* Maximum width set ki */
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    text-align: center;
+    border-top: 5px solid transparent; /* Default transparent border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
+}
+
+/* Hover effect for all cards */
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Specific border color for Basic Plan */
+.pricing-card.basic-plan {
+    border-top-color: var(--primary-color); /* Light Green */
+}
+/* Optional: Hover for other plans to show accent color */
+.pricing-card.family-plan:hover {
+    border-top-color: #f7a94f; /* Example accent color for Family */
+}
+.pricing-card.professional-plan:hover {
+    border-top-color: #6a6ee0; /* Example accent color for Professional */
+}
+
+
+/* --- Card Header (Icon, Title, Monthly) --- */
+.card-header img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.card-header span {
+    display: block;
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.plan-tagline {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* --- Plan Price --- */
+.plan-price {
+    background-color: #eef7ee; /* Light background for price */
+    border-radius: 50px;
+    padding: 12px 20px;
+    display: inline-block; /* Taaki width content jitni ho */
+    margin-bottom: 30px;
+}
+
+.plan-price .users {
+    font-size: 1rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.plan-price .price {
+    font-size: 1.3rem;
+    color: var(--primary-color); /* Light Green */
+    font-weight: 700;
+}
+
+/* --- Features List --- */
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+}
+
+.plan-features li {
+    font-size: 0.95rem;
+    color: #555;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.plan-features li:last-child {
+    border-bottom: none;
+}
+
+/* --- Buy Now Button --- */
+.buy-now-btn {
+    background-color: var(--primary-color); /* Light Green */
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Button text aur icon ke beech ka space */
+    margin: 0 auto; /* Button ko center karne ke liye */
+}
+
+.buy-now-btn:hover {
+    background-color: var(--accent-color); /* Hover par thoda dark/different color */
+    transform: translateY(-2px);
+}
+
+.buy-now-btn .fas {
+    font-size: 0.9rem;
+}
+
+/* --- 13. DOCTOR TESTIMONIAL SECTION --- */
+:root {
+    --dark-bg: #142a4a; /* Dark Blue from image */
+    --accent-green: #67ff78; /* Bright Green accent for names */
+    --text-light: #b4c2d4;
+    --text-dark: #ffffff;
+}
+
+.testimonial-section {
+    padding: 100px 5%;
+    background: url(dark\ back\ ground\ pics\ for\ website\ container\ where\ we\ play\ video.jpg);
+    position: relative;
+    overflow: hidden; /* Background numbers ko section ke andar rakhega */
+    margin-bottom: 90px;
+}
+
+/* --- Background Numbers (19, 77) --- */
+.background-numbers span {
+    position: absolute;
+    font-size: 20vw; /* Screen size ke hisaab se bada size */
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.05); /* Bahut halka translucent white */
+    z-index: 1;
+    pointer-events: none;
+}
+
+.background-numbers span:nth-child(1) {
+    top: 50px;
+    left: 5%;
+    transform: rotate(-10deg);
+}
+
+.background-numbers span:nth-child(2) {
+    bottom: 50px;
+    right: 5%;
+    transform: rotate(10deg);
+}
+
+
+/* --- Header Section --- */
+.testimonial-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+    position: relative;
+    z-index: 2;
+}
+
+.testimonial-header h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.testimonial-header p {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* --- Testimonial Grid (2x2 Layout) --- */
+.testimonial-grid {
+    display: grid;
+    /* Two columns with equal width */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 40px 60px; /* Vertical and horizontal gap */
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* --- Individual Card Styling --- */
+.testimonial-card {
+    background-color: transparent; /* Card background transparent */
+    text-align: left;
+}
+
+.card-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Doctor Image (85x85 Circle) */
+.doc-image {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%; /* Circle shape */
+    object-fit: cover;
+    flex-shrink: 0; /* Taki shrink na ho */
+    border: 3px solid var(--accent-green); /* Green border */
+    margin-top: 5px;
+    position: relative;
+}
+
+/* Review Text */
+.review-text {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.5;
+    margin: 0;
+    position: relative;
+    /* Optional: Quote icon ke liye padding de sakte hain */
+    padding-left: 15px; 
+}
+/* Optional: Top left green tick/quote icon */
+.review-text::before {
+    content: ""; 
+    position: absolute;
+    top: -5px;
+    left: 0;
+    font-size: 30px;
+    color: var(--accent-green);
+    line-height: 0;
+}
+
+
+/* Doctor Name and Specialization */
+.doctor-info {
+    margin-top: 15px;
+    margin-left: 105px; /* Image ki width + gap (85px + 20px) */
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.doctor-name {
+    display: block;
+    color: var(--accent-green); /* Green color for name */
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+/* --- 15. PRODUCT DETAILS PAGE LAYOUT --- */
+
+.product-details-page {
+    padding: 80px 5%;
+    background-color: #f5f5f5; /* Light background */
+    margin-bottom: 90px;
+}
+
+.product-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- 1. Left Side: Gallery --- */
+.product-gallery {
+    flex-basis: 750px; /* Main image aur thumbnails ki combined approximate width */
+    flex-shrink: 0;
+}
+
+.main-image-area {
+    width: 712px; 
+    height: 650px; 
+    margin-bottom: 20px;
+    background-color: #ccc; /* Placeholder style */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.main-image-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail-grid {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+}
+
+.thumbnail-item {
+    width: 161px;
+    height: 171px;
+    background-color: #ddd; /* Placeholder style */
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+.thumbnail-item:hover {
+    border-color: var(--primary-color);
+}
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* --- 2. Right Side: Info Panel --- */
+.product-info-panel {
+    flex-grow: 1;
+    min-width: 450px;
+}
+
+.product-title {
+    font-size: 2rem;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.product-price {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.product-rating {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+.product-rating .stars {
+    color: var(--accent-color); /* Star color (e.g., gold/yellow) */
+    margin-right: 5px;
+}
+
+.product-description {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+/* --- Quantity & Add to Cart --- */
+.action-area {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.quantity-selector {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #555;
+    transition: background-color 0.2s;
+}
+.qty-btn:hover {
+    background-color: #eee;
+}
+
+.qty-input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    padding: 10px 0;
+    font-size: 1rem;
+}
+
+.add-to-cart-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.add-to-cart-btn:hover {
+    background-color: #3b9e4a;
+}
+
+/* --- Product Info Table --- */
+.product-info-table {
+    margin-bottom: 30px;
+}
+.product-info-table h3 {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+.product-info-table p {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 5px 0;
+}
+.product-info-table span {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-right: 5px;
+}
+
+/* --- Tabs Section --- */
+.tab-headers {
+    display: flex;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    margin-right: 10px;
+    font-size: 1rem;
+    color: #777;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-bottom-color 0.3s;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* Tab Content (Review Styling) */
+.tab-content {
+    padding-top: 10px;
+}
+
+.review-heading {
+    font-size: 1rem;
+    color: var(--text-color);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.single-review {
+    display: flex;
+    gap: 15px;
+    padding-bottom: 15px;
+}
+
+.review-author-img {
+    width: 50px; /* Image size adjust kiya */
+    height: 50px;
+    background-color: #ccc;
+    flex-shrink: 0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.review-details {
+    flex-grow: 1;
+}
+
+.rating-date {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+}
+.rating-date .stars {
+    color: var(--accent-color);
+    margin-right: 10px;
+}
+.review-date {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.review-text {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0;
+}
+
+/* --- 16. BLOG CARDS SECTION --- */
+
+:root {
+    --card-primary-color: #38b000; /* Bright Green */
+    --card-text-dark: #123456; /* Dark Blue/Text Color */
+}
+
+.blog-cards-section {
+    padding: 80px 5%;
+    background-color: #f8f8f8; /* Light grey background */
+}
+
+.blog-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Cards के बीच का space */
+    max-width: 1300px;
+    margin: 0 auto;
+    flex-wrap: wrap; 
+}
+
+/* --- Individual Blog Card Styling --- */
+.blog-card {
+    flex: 1 1 300px; /* Minimum width 300px */
+    max-width: 404px;
+    background-color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border-radius: 5px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.blog-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Image Area --- */
+.card-image-area {
+    width: 100%;
+    height: 302px; /* Fixed height for image */
+    background-color: #ccc; /* Placeholder color */
+    overflow: hidden;
+}
+.card-image-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover .card-image-area img {
+    transform: scale(1.05);
+}
+
+/* --- Content Area --- */
+.card-content-area {
+    padding: 20px 25px 30px 25px;
+}
+
+.blog-date {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--card-primary-color);
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.blog-title {
+    font-size: 1.3rem;
+    color: var(--card-text-dark);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.blog-description {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* --- Footer (Read More) --- */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.read-more-link {
+    font-size: 0.95rem;
+    color: var(--card-primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.read-more-link:hover {
+    color: #308000;
+}
+
+.read-more-btn {
+    width: 40px;
+    height: 40px;
+    background-color: var(--card-primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.read-more-btn:hover {
+    background-color: #308000;
+}
+
+.testimonial-section{
+    padding: 100px 5%;
+    background: url(dark\ back\ ground\ pics\ for\ website\ container\ where\ we\ play\ video.jpg);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 90px;
+}
+.testimonial-section h1{
+    text-align: center;
+    color: white;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 15px;
+}
+#rew{
+    text-align: center;
+    color: rgba(224, 224, 224, 0.603);
+    margin-bottom: 70px;
+    font-size: 1rem;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 50px;
+    line-height: 0.5;
+}
+/*membuat grid*/
+.testimonical-container {
+	width: 1200px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+	grid-gap: 15px;
+	margin: 0 auto;
+}
+
+/*untuk card*/
+.testimonical-container .card {
+	position: relative;
+	width: 300px;
+	height: 400px;
+	margin: 0 auto;
+	background: #fff;
+	box-shadow: 0 15px 60px rgba(0,0,0,.5);
+}
+
+/*content card*/
+.testimonical-container .card .face {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.testimonical-container .card .face.face1 {
+	box-sizing: border-box;
+	padding: 20px;
+}
+
+.testimonical-container .card .face.face1 h2 {
+	margin: 0;
+	padding: 0;
+}
+
+.testimonical-container .card .face.face2 {
+	background: #111;  
+	transition: 0.5s;
+}
+
+.testimonical-container .card:nth-child(1) .face.face2{
+	background: linear-gradient(25deg, #169c33, #206326);
+}
+.testimonical-container .card:nth-child(2) .face.face2{
+	background: linear-gradient(25deg, #169c33, #206326);
+}
+.testimonical-container .card:nth-child(3) .face.face2{
+	background: linear-gradient(25deg,  #169c33, #206326);
+}
+
+.testimonical-container .card:hover .face.face2 {
+	height: 60px;
+}
+
+.testimonical-container .card .face.face2:before{
+	  content: '';
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  width: 50%;
+	  height: 100%;
+	  background: rgba(255, 255, 255, .1 );
+}
+
+.testimonical-container .card .face.face2 h2 {
+	  margin: 0;
+	  padding: 0;
+	  /*font-size: 10em;*/
+	  color: #fff;
+	  transition: 0.5s;
+	  text-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+}
+
+.testimonical-container .card:hover .face.face2 h2{
+	font-size: 2em; 
+
+}
+
+.testimonical-button {
+	position: absolute;
+	justify-content: center;
+	align-items: center;
+	display: flex;
+	bottom: 20px;
+}
+
+.testimonical-button {
+	padding: 0px 50px 0px 50px ;
+	background: white;
+	border: solid 2px black;
+	border-radius: 5%;
+}
+
+.testimonical-button:hover {
+	color: white;
+	background: rgba(255, 255, 255, .1 );
+	cursor: pointer;
+}
+
+.user-pic{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent-green); /* Green border */
+    margin-top: 0;
+}
+.testimonical-container p{
+    font-size: 0.9rem;
+    color: #555;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+
+/* --- 19. BRAND LOGOS SECTION (CLIENT GALLERY) --- */
+
+.brand-logos-section {
+    padding: 60px 5%; /* Thodi kam padding required products se */
+    background-color: #ffffff; /* Halka grey background */
+}
+
+/* Brands Container (Flexbox for 5 columns) */
+.brands-container {
+    margin-top: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex; /* Flexbox use kiya */
+    justify-content: space-around; /* Logos ke beech mein space */
+    align-items: center;
+    gap: 7px;
+}
+
+
+.brand-logo-item {
+    flex: 1 1 180px; 
+    text-align: center;
+    padding: 10px;
+    opacity: 1; 
+    transition: opacity 0.3s ease;
+}
+
+
+.brand-logo-item img {
+    max-width: 100%;
+    max-height: 120px; 
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    /* filter: grayscale(100%); */ 
+}
+
+/* --- 20. CALL TO ACTION (CTA) BANNER SECTION --- */
+
+.cta-banner-section {
+    /* Background Properties (Aapki image ya color) */
+    background-color: var(--primary-color); /* Dark Blue/Green shade (Aapki theme se match karta hua) */
+    /* Optional: Agar aap image lagana chahte hain */
+    /* background-image: url('path/to/your/bbu.jpg'); */
+    /* background-size: cover; */
+    /* background-position: center; */
+    
+    /* Layout Properties */
+    min-height: 400px; /* Minimum height for a strong visual impact */
+    padding: 80px 5%;
+    display: flex;
+    justify-content: center; /* Horizontally center */
+    align-items: center; /* Vertically center */
+    text-align: center;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.banner-content {
+    max-width: 800px;
+    color: #ffffff;
+    padding: 20px;
+}
+
+/* Small Pill/Tagline */
+.banner-pill {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.15); /* Light transparent background */
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    /* Subtly animated pulse effect */
+    animation: pulse 2s infinite; 
+}
+
+/* Main Heading */
+.banner-heading {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+/* Sub Text */
+.banner-subtext {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 30px;
+}
+
+/* Action Button (Using your primary color) */
+.cta-button {
+    display: inline-block;
+    background-color: rgb(27, 100, 27); /* Dark Green accent */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: var(--border-radius); /* 8px ya jo bhi set ho */
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.cta-button:hover {
+    background-color: #245a2c; /* Thoda lighter green */
+    transform: translateY(-2px);
+}
+
+/* --- 22. NEWSLETTER SIGNUP SECTION --- */
+
+/* Wrapper: Poore box ko center karne ke liye */
+.newsletter-section-wrapper {
+    padding: 50px 5%; /* Vertical spacing */
+    background-color: #f8f8f8; /* Box ke neeche halka background */
+    display: flex;
+    justify-content: center; /* Horizontally center the box */
+}
+
+.newsletter-signup-box {
+    /* Div ki requirements */
+    width: 93%; /* Requirement: 70% width */
+    max-width: 1000px; 
+    min-height: 160px;
+    margin-bottom: -130px;
+    /* Styling */
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Shadow effect */
+    border: 6px solid green;
+    /* Content Layout (Heading and Form) */
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Content ko middle (vertically) mein laata hai */
+    padding: 0 50px; /* Internal padding */
+}
+
+/* Left Side: Newsletter Heading */
+.newsletter-text {
+    flex: 1; 
+    padding-right: 10px;
+    color: var(--text-color, #306e2b);
+}
+
+.newsletter-text h2 {
+    font-size: 1.5rem; /* Ya h3, requirement ke mutabiq */
+    font-weight: 700;
+    line-height: 1.2;
+}
+.newsletter-text p {
+    font-size: 0.8rem;
+    margin-top: 2px;
+    color: #555555;
+}
+
+/* Right Side: Form Container */
+.newsletter-form-container {
+    flex: 1; 
+    display: flex;
+    justify-content: flex-end; /* Form ko right side mein dhakelna */
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 450px; 
+    width: 100%;
+    height: 58px;
+}
+
+.newsletter-form input {
+    flex-grow: 1;
+    padding: 18px;
+    border: 2px solid #ddd;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 1rem;
+}
+
+.newsletter-form button {
+    /* Button Styles */
+    background-color: var(--primary-color, #28a745); /* Dark Green Shade */
+    color: white; /* White text */
+    padding: 18px 30px;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.newsletter-form button:hover {
+    background-color: #1e8449; /* Hover effect */
+}
+
+/* Basic Reset for the Footer */
+.site-footer {
+    background: url(footer_bg.jpg) no-repeat center center/cover; /* Background image */
+    color: #c9c9c9; /* Light text color */
+    padding: 60px 20px;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    height: 500px;
+    margin-bottom: 40px;
+}
+
+/* Container for Layout */
+.footer-container {
+    max-width: 1200px;
+    margin-top: 75px;
+    margin-left: 70px;
+    display: flex; /* Use Flexbox for 4 columns */
+    justify-content: space-between;
+    gap: 30px; /* Space between columns */
+}
+
+.footer-column {
+    width: 25%; /* Each column takes equal space */
+}
+
+/* Headings */
+.site-footer h4 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+/* --- Column 1: Info --- */
+.logo-text {
+    font-size: 28px;
+    color: #4CAF50; /* Green for logo */
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+.logo-text .dot-com {
+    color: #fff; /* White for .COM */
+    font-weight: normal;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+.social-icon img {
+    width: 35px;
+    height: 35px;
+    background-color: #333; /* Darker circle background */
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.5s ease-in-out;
+}
+
+.social-icon img:hover{
+    overflow: hidden;
+    background-color: #28a745;
+}
+
+/* --- Column 2: Recent Posts --- */
+.post-item {
+    display: flex;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333; /* Separator line */
+    text-decoration: none;
+    color: inherit;
+}
+.post-thumb img{
+    background-color: #aaa; /* Gray box */
+    width: 77px;
+    height: 64px;
+    flex-shrink: 0;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #1e1e1e;
+}
+.post-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.post-date {
+    font-size: 12px;
+    margin: 0;
+    color: #999;
+}
+.post-title {
+    font-size: 14px;
+    margin: 3px 0 0 0;
+}
+
+/* --- Column 3: Useful Links --- */
+.links-column ul {
+    list-style: none;
+    padding: 0;
+}
+.links-column li {
+    margin-bottom: 10px;
+    padding-left: 15px;
+    position: relative;
+}
+/* Custom Bullet/Arrow */
+.links-column li::before {
+    content: '▶'; /* Arrow character */
+    color: #4CAF50; /* Green arrow */
+    font-size: 10px;
+    position: absolute;
+    left: 0;
+    top: 5px;
+}
+.links-column li a {
+    color: #c9c9c9;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.links-column li a:hover {
+    color: #fff;
+}
+
+
+/* --- Column 4: Send Message (Form) --- */
+.form-column input, .form-column textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    background-color: #fff; /* White background for inputs */
+    color: #333;
+    font-size: 14px;
+    box-sizing: border-box; /* Padding doesn't increase total width */
+}
+.form-column textarea {
+    height: 120px;
+    resize: none; /* Prevents user from resizing the textarea */
+}
+
+/* Submit Button */
+.submit-btn {
+    background-color: #4CAF50; /* The bright green color */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+.submit-btn:hover {
+    background-color: #45a049;
+}
+
+/* -------------------- Scroll to Top Button CSS -------------------- */
+#scrollToTopBtn {
+    /* Fixed position - Puri screen par chipka rahega */
+    position: fixed;
+    bottom: 30px; /* Niche se 30px upar */
+    right: 30px; /* Right side se 30px door */
+    
+    /* Shape and Appearance */
+    height: 50px;
+    width: 50px;
+    background-color: #4CAF50; /* Green background */
+    color: white;
+    border: none;
+    border-radius: 50%; /* Circle shape */
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 50px; /* Text (↑) ko center karne ke liye */
+    text-align: center;
+    z-index: 1000; /* Baaki sab elements se upar rakhega */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    
+    /* Visibility Control - Shuru mein hide rahega */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* Jab button visible hoga */
+#scrollToTopBtn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+        .footr {
+            width: auto;
+            text-align: center;
+            padding: 1.5rem; /* Changed from 22px */
+            background-color: #000000; /* Changed background color */
+            color: #4b5563;
+            margin-top: auto; /* This pushes the footer to the bottom */
+            font-size: 0.875rem;
+        }
+
+        .footr span{
+            color: green;
+        }
+
+/* -------------------- Cart Sidebar CSS -------------------- */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Initially hidden off-screen */
+    width: 400px;
+    height: 100vh;
+    background-color: white;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+}
+
+.cart-sidebar.open {
+    right: 0; /* Slide in when open */
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cart-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.cart-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.cart-items {
+    padding: 20px;
+    min-height: 300px;
+}
+
+.empty-cart-message {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    margin-top: 50px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 15px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.cart-item-price {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.cart-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.quantity-btn {
+    width: 25px;
+    height: 25px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-btn:hover {
+    background-color: #f5f5f5;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: #ff4444;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.cart-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background-color: white;
+    border-top: 1px solid #eee;
+}
+
+.cart-total {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.checkout-btn:hover:not(:disabled) {
+    background-color: #1e7e34;
+}
+
+.checkout-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* ------------------ RESPONSIVENESS (Mobile View) ------------------ */
+@media (max-width: 768px) {
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .footer-container {
+        flex-direction: column; /* Stack columns vertically on smaller screens */
+    }
+    .footer-column {
+        width: 100%; /* Take full width */
+        margin-bottom: 30px;
+    }
+}
+
+
+/* --- RESPONSIVENESS (Mobile/Tablet) --- */
+@media (max-width: 992px) {
+    .newsletter-signup-box {
+        /* Tablet par width badha di */
+        width: 85%; 
+        min-height: auto; 
+        padding: 40px 30px;
+        /* Content ko stack karna shuru kar do */
+        flex-direction: column; 
+        text-align: center;
+    }
+    
+    .newsletter-text {
+        margin-bottom: 25px;
+        padding-right: 0;
+    }
+    
+    .newsletter-form-container {
+        justify-content: center; /* Form ko center karo */
+    }
+    
+    .newsletter-form {
+        flex-direction: column; /* Input aur button ko stack karo */
+        max-width: 350px;
+    }
+    
+    .newsletter-form input {
+        border-radius: 8px;
+        border-right: 2px solid #ddd; /* Border fix */
+        margin-bottom: 10px;
+    }
+    
+    .newsletter-form button {
+        border-radius: 8px;
+        width: 100%; /* Button poori width lega */
+    }
+}
+
+/* Keyframe for subtle pulse animation */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .cta-banner-section {
+        min-height: 300px;
+    }
+    .banner-heading {
+        font-size: 2rem;
+    }
+    .cta-button {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    /* Tablet par 3 lines dikhengi (wrap ho jayega) */
+    .brands-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .brand-logo-item {
+        flex: 1 1 30%; /* Taki ek line mein kam se kam 3 logo aa sakein */
+    }
+}
+
+@media (max-width: 576px) {
+    /* Mobile par 2 lines dikhengi */
+    .brand-logo-item {
+        flex: 1 1 45%; /* Taki ek line mein 2 logo aa sakein */
+    }
+}
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .blog-container {
+        gap: 20px;
+    }
+    .blog-card {
+        flex: 1 1 45%; /* Tablet par 2 cards per row */
+        max-width: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .blog-container {
+        flex-direction: column; /* Mobile par 1 card per row */
+        align-items: center;
+    }
+    .blog-card {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1200px) {
+    .product-container {
+        flex-direction: column;
+    }
+    .product-gallery {
+        flex-basis: auto;
+        width: 100%;
+    }
+    .main-image-area {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.1; /* Approximate aspect ratio */
+    }
+    .thumbnail-grid {
+        justify-content: space-between;
+    }
+    .thumbnail-item {
+        width: 23%; /* 4 items ko space dene ke liye */
+        height: auto;
+        padding-bottom: 25%; /* Square shape maintain karne ke liye */
+    }
+    .thumbnail-item img {
+        position: absolute; /* Responsive adjustment */
+        top: 0;
+        left: 0;
+    }
+}
+@media (max-width: 576px) {
+    .action-area {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .add-to-cart-btn {
+        width: 100%;
+    }
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .testimonial-grid {
+        /* Tablet: 1 column */
+        grid-template-columns: 1fr; 
+        gap: 50px;
+    }
+    
+    .background-numbers span {
+        font-size: 30vw;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-content {
+        flex-direction: column; /* Mobile par image upar, text neeche */
+        align-items: center;
+        text-align: center;
+    }
+
+    .doctor-info {
+        margin-left: 0;
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    .review-text {
+        padding-left: 0;
+        margin-top: 15px;
+    }
+    
+    .review-text::before {
+        display: none; /* Mobile par quote icon chupa diya */
+    }
+}
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .pricing-container {
+        flex-direction: column; /* Tablet/Mobile par vertical stack */
+        align-items: center; /* Cards ko center karein */
+    }
+    .pricing-card {
+        max-width: 400px; /* Single column mein max width */
+        width: 90%; /* Thoda margin dega */
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .faq-container {
+        flex-direction: column; /* Tablet/Mobile par vertical stack */
+        gap: 30px;
+    }
+
+    .faq-image-area {
+        width: 100%;
+        height: 350px; /* Height adjust ki */
+    }
+}
+
+/* --- Responsiveness (Same as before) --- */
+@media (max-width: 992px) {
+    /* ... (CSS for tablet) ... */
+}
+@media (max-width: 576px) {
+    /* ... (CSS for mobile) ... */
+}
+
+/* --- Responsiveness: 2 column for tablets, 1 column for mobile --- */
+@media (max-width: 992px) {
+    .custom-image-grid {
+        grid-template-columns: repeat(2, 1fr); /* Tablet: 2 columns */
+    }
+}
+
+@media (max-width: 576px) {
+    .custom-image-grid {
+        grid-template-columns: 1fr; /* Mobile: 1 column */
+    }
+}
+
+
+/* --- Responsive Adjustments for Menu --- */
+@media (max-width: 768px) {
+    .product-menu-list {
+        /* Chote screen par har item ko full width de dein */
+        flex-direction: column; 
+        gap: 15px;
+    }
+    .menu-item {
+        /* Text alignment center kar dein */
+        text-align: center; 
+    }
+}
+
+
+
+
+/* --- 6. RESPONSIVENESS (Advanced touch) --- */
+@media (max-width: 1050px) {
+    .main-nav {
+        /* Large screens par navigation ko thora chota kiya */
+        margin-right: 20px;
+    }
+    
+    .main-nav ul {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 850px) {
+    .main-nav {
+        /* Chote screens par navigation ko chhupana behtar hai */
+        display: none; 
+    }
+    /* Header ko sirf Logo aur Tools dikhane ke liye adjust kiya */
+    .main-header {
+        justify-content: space-between; 
+    }
+}
+
+    .hero-section {
+    /* GRID Container */
+    display: grid;
+    /* 2 equal columns (50% each) */
+    grid-template-columns: 1fr 1fr; 
+    gap: 40px;
+    margin-top: 40px;
+    min-height: 80vh;
+    padding: var(--spacing-large) 5%;
+    background-color: var(--background-light);
+    align-items: center; 
+}
+
+/* --- 3. Hero Content Styling --- */
+.hero-content {
+    padding-left: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem; /* rem unit use kiya */
+    color: var(--primary-color);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.tagline {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* --- 4. Buttons (CTA Group) --- */
+.cta-group {
+    display: flex; /* Buttons ko side-by-side rakhne ke liye */
+    gap: 15px;
+}
+
+.cta-primary, .cta-secondary {
+    padding: 15px 30px;
+    border-radius: var(--border-radius);
+    border: 2px solid transparent;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Smooth hover transition */
+}
+
+.cta-primary {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+}
+
+.cta-primary:hover {
+    background-color: #e6b000; /* Darken on hover */
+    transform: translateY(-3px); /* Chota sa lift-up effect */
+}
+
+.cta-secondary {
+    background-color: transparent;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.cta-secondary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- 5. Hero Visual Styling (Image and Badge) --- */
+.hero-visual {
+    position: relative; /* Badge ko iske andar control karne ke liye */
+    text-align: center;
+    margin-top: 40px;
+}
+
+.hero-visual img {
+    max-width: 490;
+    height: 480px;
+    /* Thora sa subtle animation effect */
+    transition: transform 1s ease-in-out; 
+}
+
+.hero-visual:hover img {
+    transform: translateY(-10px); /* Mouse le jane par upar uthegi */
+}
+
+.floating-badge {
+    position: absolute;
+    top: -6%;
+    left: 38%;
+    margin-right: 20px;
+    background-color: #ffffff;
+    color: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 50px; /* Pill shape */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+/* --- 6. RESPONSIVENESS (Advanced Media Query) --- */
+@media (max-width: 992px) {
+    .hero-section {
+        /* Mobile/Tablet par GRID ko 1 column mein badal do */
+        grid-template-columns: 1fr; 
+        text-align: center;
+        padding: 40px 5%;
+    }
+    
+    .hero-content, .hero-visual {
+        /* Order badal do taake image pehle aaye */
+        grid-row: 1;
+    }
+    
+    .hero-content {
+        grid-row: 2; /* Content image ke neechay aayega */
+        padding-left: 0;
+    }
+    
+    .cta-group {
+        justify-content: center;
+    }
+}
+@media (max-width: 576px) {
+    .hero-content h1 {
+        font-size: 2.5rem; /* Chote screens par font size kam kar do */
+    }
+    
+    .tagline {
+        font-size: 1rem;
+    }
+    
+    .cta-primary, .cta-secondary {
+        padding: 12px 25px; /* Buttons ko thora chhota kar do */
+    }
+}
